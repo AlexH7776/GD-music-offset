@@ -258,16 +258,16 @@ class $modify(MOPauseLayer, PauseLayer) {
         btn->setID("music-offset-button"_spr);
 
         // Use the right-side menu when node IDs are available, otherwise our own menu.
-        if (auto menu = this->getChildByID("right-button-menu")) {
-            menu->addChild(btn);
-            menu->updateLayout();
+        if (auto rightMenu = this->getChildByID("right-button-menu")) {
+            rightMenu->addChild(btn);
+            rightMenu->updateLayout();
         } else {
             auto winSize = CCDirector::get()->getWinSize();
-            auto menu = CCMenu::create();
-            menu->setID("music-offset-menu"_spr);
-            menu->addChild(btn);
-            menu->setPosition({winSize.width - 32.f, 32.f});
-            this->addChild(menu);
+            auto ownMenu = CCMenu::create();
+            ownMenu->setID("music-offset-menu"_spr);
+            ownMenu->addChild(btn);
+            ownMenu->setPosition({winSize.width - 32.f, 32.f});
+            this->addChild(ownMenu);
         }
     }
 
