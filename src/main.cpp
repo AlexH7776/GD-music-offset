@@ -78,7 +78,7 @@ namespace {
     }
 
     std::string formatOffset(int v) {
-        return fmt::format("{}{} ms", v > 0 ? "+" : "", v);
+        return (v > 0 ? "+" : "") + std::to_string(v) + " ms";
     }
 }
 
@@ -107,7 +107,7 @@ class $modify(MOAudioEngine, FMODAudioEngine) {
         FMODAudioEngine::setMusicTimeMS(target, dontWait, musicID);
     }
 
-    void loadAndPlayMusic(gd::string path, unsigned int time, int musicID) {
+    void loadAndPlayMusic(std::string path, unsigned int time, int musicID) {
         int offset = getOffset();
         if (s_hookDepth > 0 || offset == 0 || !offsetApplies()) {
             return FMODAudioEngine::loadAndPlayMusic(path, time, musicID);
@@ -124,9 +124,9 @@ class $modify(MOPlayLayer, PlayLayer) {
         unsigned seenSeekCount = 0;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
         m_fields->seenSeekCount = s_mainSeekCount;
-        return PlayLayer::init(level, useReplay, dontCreateObjects);
+        return PlayLayer::init(level, dontCreateObjects);
     }
 
     void startMusic() {
@@ -171,7 +171,7 @@ protected:
             {50,   140.f, "GJ_button_06.png"},
         };
         for (auto const& s : steps) {
-            auto text = fmt::format("{}{}", s.delta > 0 ? "+" : "", s.delta);
+            std::string text = (s.delta > 0 ? "+" : "") + std::to_string(s.delta);
             auto spr = ButtonSprite::create(text.c_str(), "bigFont.fnt", s.bg, 0.6f);
             spr->setScale(0.7f);
             auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(MusicOffsetPopup::onStep));
